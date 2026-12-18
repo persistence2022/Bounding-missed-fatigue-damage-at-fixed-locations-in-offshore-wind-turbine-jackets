@@ -1,0 +1,31 @@
+{
+  "load_point_m": [
+    0,
+    0,
+    26
+  ],
+  "base_chord_level": 7,
+  "base_chord_D_mm": 660,
+  "base_chord_t_mm": 30,
+  "young_Pa": 210000000000,
+  "poisson": 0.3,
+  "steel_density_for_check_kgm3": 7850,
+  "angles_deg": [
+    0,
+    15,
+    30,
+    45,
+    72,
+    115
+  ],
+  "rng_seeds": [
+    74301,
+    74302,
+    74303,
+    74304,
+    74305,
+    74306
+  ],
+  "sample_s": 0.05,
+  "time_s": 600
+}

@@ -1,0 +1,14 @@
+{
+  "n": 64,
+  "layers": 6,
+  "fillet": 0.0,
+  "bc": "fixed",
+  "ring": false,
+  "lever": 160.0,
+  "family": "C3D8I",
+  "quality": 0.6963575328026781,
+  "nodes": 164809,
+  "elements": 139440,
+  "Rchord": 305.0,
+  "Rtoe": 162.0
+}

@@ -1,0 +1,6 @@
+contrast,variant,baseline,interpretation
+1,modes06,aligned,modes 6 vs 21
+2,mesh03,aligned,elements 3 vs 2
+3,timehalf,aligned,step 0.0025 vs 0.005 s
+4,modes30,timehalf,modes 30 vs 21 at 0.0025 s
+5,modes30,aligned,combined step and order

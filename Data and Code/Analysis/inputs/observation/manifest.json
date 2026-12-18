@@ -1,0 +1,12 @@
+{
+  "doi": "10.5281/zenodo.8223010",
+  "licence": "CC BY 4.0",
+  "archive": "aventa_normal_operation_for_system_identification.zip",
+  "md5": "2692aba2ab88527f766d466da7716cd0",
+  "sha256": "c75692f303aae2be300e240d43dd9b322227b36946e2595cf70de8eff1b293cd",
+  "groups": 68,
+  "records": 475,
+  "samples": 57000000,
+  "unit": "raw",
+  "rate_hz": 200.0
+}

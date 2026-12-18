@@ -1,0 +1,15 @@
+{
+  "label": "B",
+  "order": [
+    23,
+    26,
+    33,
+    36
+  ],
+  "chord": "upper",
+  "h": 0.009,
+  "L": 5.5,
+  "family": "S4R",
+  "nodes": 278963,
+  "elements": 290380
+}

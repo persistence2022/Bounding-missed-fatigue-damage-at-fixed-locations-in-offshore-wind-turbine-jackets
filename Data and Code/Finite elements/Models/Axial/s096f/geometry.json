@@ -1,0 +1,13 @@
+{
+  "n": 96,
+  "family": "S4R",
+  "layers": 0,
+  "fillet": 0.0,
+  "cap": "fixed",
+  "quality": 0.999806596185314,
+  "circumferential_step_mm": 0.8655742259109377,
+  "nodes": 19249,
+  "elements": 18963,
+  "Rchord": 105.45,
+  "Rtoe": 52.9
+}

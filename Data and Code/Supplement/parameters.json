@@ -1,0 +1,38 @@
+{
+  "grid": 64,
+  "anchors": 4,
+  "margin": 2e-08,
+  "bound_tolerance": 1e-08,
+  "agreement_tolerance": 1e-07,
+  "bootstrap_seed": 20261214,
+  "draws": 20000,
+  "batch_size": 200,
+  "year_blocks": 52560,
+  "skip_samples": 10000,
+  "sample_s": 0.01,
+  "retained_intervals": 60000,
+  "thickness_mm": 16,
+  "exponent": 0.25,
+  "intercepts": [
+    12.48,
+    12.18,
+    12.03
+  ],
+  "low_range_intercept": 16.13,
+  "continuous_tolerance": 0.0005,
+  "max_grid": 1024,
+  "methods": [
+    "single",
+    "mixed",
+    "shape",
+    "exhaustive"
+  ],
+  "law_names": [
+    "air",
+    "cathodic protection",
+    "free corrosion"
+  ],
+  "equally_weighted_external_blocks": true,
+  "geometry": "First harmonic of a signed section projection",
+  "sensor_scale": "Recorded units, no welded joint calibration"
+}

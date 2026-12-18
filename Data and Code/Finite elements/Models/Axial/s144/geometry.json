@@ -1,0 +1,13 @@
+{
+  "n": 144,
+  "family": "S4R",
+  "layers": 0,
+  "fillet": 0.0,
+  "cap": "traction",
+  "quality": 0.9999127439099667,
+  "circumferential_step_mm": 0.5770494839406252,
+  "nodes": 39598,
+  "elements": 39199,
+  "Rchord": 105.45,
+  "Rtoe": 52.9
+}

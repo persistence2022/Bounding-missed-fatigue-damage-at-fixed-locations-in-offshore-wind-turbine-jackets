@@ -1,0 +1,14 @@
+{
+  "n": 32,
+  "layers": 0,
+  "fillet": 0.0,
+  "bc": "fixed",
+  "ring": false,
+  "lever": 160.0,
+  "family": "S4R",
+  "quality": 0.9983325246606259,
+  "nodes": 7922,
+  "elements": 7728,
+  "Rchord": 297.0,
+  "Rtoe": 157.0
+}

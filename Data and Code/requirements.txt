@@ -1,0 +1,7 @@
+numpy
+scipy
+h5py
+lxml
+python-pptx
+XlsxWriter
+PyMuPDF

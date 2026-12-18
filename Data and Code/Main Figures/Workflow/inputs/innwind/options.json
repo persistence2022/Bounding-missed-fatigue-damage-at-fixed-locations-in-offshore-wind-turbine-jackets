@@ -1,0 +1,17 @@
+{
+  "source_url":"https://www.innwind.eu/-/media/sites/innwind/publications/deliverables/deliverabled1-21preliminaryjacket_rev02_innwind-eu.pdf",
+  "document":"INNWIND.EU D1.21, 341_0001(2), revision 2, May 2013, Ramboll",
+  "source_parts":"Annex drawings with node coordinates and cross-sections. LAT datum. The pipe labels are read as outside diameter and wall in millimetres.",
+  "adaptation":"Cyclic four-face rotation. Uniform selected chord and brace segments, no eccentric end inserts or tapered pieces. Fixed feet and a rigid idealized transition. No pile, wave, mass or soil model. X is an independent static geometry test only.",
+  "load_point_m":[0,0,26],
+  "base_chord_level":7,
+  "base_chord_D_mm":660,
+  "base_chord_t_mm":30,
+  "young_Pa":210000000000,
+  "poisson":0.3,
+  "steel_density_for_check_kgm3":7850,
+  "angles_deg":[0,15,30,45,72,115],
+  "rng_seeds":[74301,74302,74303,74304,74305,74306],
+  "sample_s":0.05,
+  "time_s":600
+}

@@ -1,0 +1,10 @@
+level,source,radius_m,elevation_LAT_m,segment_below_mm,thickness_mm,choice
+1,85A0P0,14.142,18.000,1400,48,top
+2,50A0P0,14.349,16.800,1400,38,upper core
+3,40A0P0,16.348,5.226,1400,34,upper middle core
+4,30A0P0,18.792,-8.920,1400,34,lower middle core
+5,20A0P0,21.902,-26.924,1800,52,uniform lower leg
+6,13A0P0,25.234,-46.214,1800,66,lower joint
+7,10A0P0,25.456,-47.500,1800,60,base
+8,05A0P0,25.456,-48.500,1800,50,foot
+9,03A0P0,25.456,-49.950,0,0,clamp

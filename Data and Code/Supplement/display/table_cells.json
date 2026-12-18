@@ -1,0 +1,1449 @@
+{
+  "T1": {
+    "header": [
+      "State",
+      "Wind\n(m/s)",
+      "Height\n(m)",
+      "Period\n(s)",
+      "Probability",
+      "Annual\nblocks",
+      "D share\n(%)",
+      "I share\n(%)"
+    ],
+    "weights": [
+      8,
+      10,
+      11,
+      11,
+      15,
+      16,
+      13,
+      13
+    ],
+    "note": "Wind is the mean at hub height. Height and period denote significant wave height and spectral peak period. Probabilities divide 52,560 ten-minute blocks among 11 states. Three aligned records share each state total equally. The last columns give contributions to annual air damage at J14–M58, 185.625°, under dynamic recovery (D) and J6–M36, 354.375°, under static transfer (I). Each column uses its own annual total.",
+    "body": [
+      [
+        "1",
+        "4",
+        "1.53",
+        "10.80",
+        "0.0950",
+        "4993.200",
+        "0.6095",
+        "8.6711"
+      ],
+      [
+        "2",
+        "6",
+        "1.70",
+        "10.51",
+        "0.1276",
+        "6706.656",
+        "1.6471",
+        "20.0262"
+      ],
+      [
+        "3",
+        "8",
+        "1.93",
+        "10.32",
+        "0.1442",
+        "7579.152",
+        "3.2307",
+        "9.8170"
+      ],
+      [
+        "4",
+        "10",
+        "2.22",
+        "10.22",
+        "0.1450",
+        "7621.200",
+        "11.3511",
+        "8.6850"
+      ],
+      [
+        "5",
+        "12",
+        "2.56",
+        "10.27",
+        "0.1328",
+        "6979.968",
+        "15.1342",
+        "13.1413"
+      ],
+      [
+        "6",
+        "14",
+        "2.96",
+        "10.38",
+        "0.1122",
+        "5897.232",
+        "14.0348",
+        "9.1901"
+      ],
+      [
+        "7",
+        "16",
+        "3.41",
+        "10.54",
+        "0.0881",
+        "4630.536",
+        "13.1600",
+        "6.3013"
+      ],
+      [
+        "8",
+        "18",
+        "3.91",
+        "10.73",
+        "0.0646",
+        "3395.376",
+        "12.1424",
+        "6.7882"
+      ],
+      [
+        "9",
+        "20",
+        "4.46",
+        "10.94",
+        "0.0444",
+        "2333.664",
+        "13.4829",
+        "7.7255"
+      ],
+      [
+        "10",
+        "22",
+        "5.06",
+        "10.94",
+        "0.0287",
+        "1508.472",
+        "9.2559",
+        "5.6509"
+      ],
+      [
+        "11",
+        "24",
+        "5.70",
+        "11.46",
+        "0.0174",
+        "914.544",
+        "5.9515",
+        "4.0034"
+      ]
+    ]
+  },
+  "T2": {
+    "header": [
+      "Map",
+      "Law",
+      "P3",
+      "P4",
+      "P4\ncount",
+      "Sample\nangle (°)",
+      "Peak interval",
+      "Loss\n(%)"
+    ],
+    "weights": [
+      8,
+      8,
+      11,
+      11,
+      9,
+      14,
+      27,
+      11
+    ],
+    "note": "P3 and P4 give annual damage at 90° and 135°. The count gives the number of the 33 aligned records in which P4 attains the eight-angle peak. Sample angle gives a maximizer on 512 angles. The interval encloses the continuous peak and loss bounds the eight-angle annual deficit from above. D and I denote dynamic and static transfer. CP and Free denote cathodic protection and free corrosion.",
+    "body": [
+      [
+        "I",
+        "Air",
+        "0.2109",
+        "0.3654",
+        "33",
+        "137.1094",
+        "0.36590 to 0.36596",
+        "0.1468"
+      ],
+      [
+        "I",
+        "CP",
+        "0.3146",
+        "0.5847",
+        "33",
+        "137.8125",
+        "0.58564 to 0.58575",
+        "0.1784"
+      ],
+      [
+        "I",
+        "Free",
+        "0.7876",
+        "1.2447",
+        "33",
+        "137.1094",
+        "1.24615 to 1.24620",
+        "0.1197"
+      ],
+      [
+        "D",
+        "Air",
+        "0.5449",
+        "0.6136",
+        "25",
+        "117.4219",
+        "0.65512 to 0.65523",
+        "6.3525"
+      ],
+      [
+        "D",
+        "CP",
+        "0.8378",
+        "0.9912",
+        "28",
+        "119.5312",
+        "1.05105 to 1.05118",
+        "5.7054"
+      ],
+      [
+        "D",
+        "Free",
+        "1.9948",
+        "2.0956",
+        "14",
+        "114.6094",
+        "2.26230 to 2.26242",
+        "7.3740"
+      ]
+    ]
+  },
+  "T3": {
+    "header": [
+      "Map",
+      "Change",
+      "Flags",
+      "End\nshifts",
+      "Single\n(%)",
+      "Annual\n(%)",
+      "End per\nrecord (%)",
+      "End per\nyear (%)"
+    ],
+    "weights": [
+      8,
+      17,
+      9,
+      9,
+      12,
+      12,
+      16,
+      15
+    ],
+    "note": "Each row compares R07 at 10, 12 and 24 m/s under three curves. A flag indicates a peak change above 5% in magnitude or a change of leading end. The first three comparisons and Combined use 21 modes, two elements per member and 0.005 s as the reference. The 30-mode comparison holds the step at 0.0025 s. Combined changes both the mode count and time step. Single and Annual give maximum absolute relative changes in the jacket peak per record and after one substitution in the year. The last columns take maxima over the 60 ends. D and I denote dynamic and static transfer.",
+    "body": [
+      [
+        "D",
+        "6 modes",
+        "9",
+        "0",
+        "18.4643",
+        "0.9615",
+        "34.3758",
+        "1.6948"
+      ],
+      [
+        "D",
+        "3 elements",
+        "0",
+        "0",
+        "0.9594",
+        "0.0603",
+        "11.7434",
+        "0.4068"
+      ],
+      [
+        "D",
+        "Half step",
+        "0",
+        "0",
+        "2.1003",
+        "0.1320",
+        "10.4839",
+        "0.2351"
+      ],
+      [
+        "D",
+        "30 modes",
+        "0",
+        "0",
+        "1.5634",
+        "0.0859",
+        "4.8093",
+        "0.2316"
+      ],
+      [
+        "D",
+        "Combined",
+        "0",
+        "0",
+        "3.4683",
+        "0.2180",
+        "10.9929",
+        "0.3704"
+      ],
+      [
+        "I",
+        "6 modes",
+        "0",
+        "0",
+        "1.0547",
+        "0.0359",
+        "4.7579",
+        "0.2655"
+      ],
+      [
+        "I",
+        "3 elements",
+        "0",
+        "0",
+        "0.2630",
+        "0.0099",
+        "1.0298",
+        "0.0461"
+      ],
+      [
+        "I",
+        "Half step",
+        "0",
+        "0",
+        "2.3463",
+        "0.1196",
+        "14.5447",
+        "0.2943"
+      ],
+      [
+        "I",
+        "30 modes",
+        "0",
+        "0",
+        "0.3809",
+        "0.0310",
+        "1.3196",
+        "0.0534"
+      ],
+      [
+        "I",
+        "Combined",
+        "0",
+        "0",
+        "2.3168",
+        "0.1259",
+        "15.0820",
+        "0.3051"
+      ]
+    ]
+  },
+  "T4": {
+    "header": [
+      "Set",
+      "Full",
+      "Single",
+      "Mixture",
+      "Spectrum",
+      "Count\n(%)",
+      "Ratio 1",
+      "Ratio 2"
+    ],
+    "weights": [
+      8,
+      13,
+      13,
+      13,
+      15,
+      13,
+      13,
+      13
+    ],
+    "note": "One count uses one record and one location. Single uses one comparator. Mixture combines comparators. Spectrum adds the ranked range bound. Count divides spectrum by full counts. Each ratio divides the median full time by the median spectrum time over four single-threaded rounds in one of two timing series. T uses 33 aligned records. R and W use 11 paired records at 0° and +45°. D and I denote dynamic and static transfer. X uses six prescribed histories on a four-leg frame.",
+    "body": [
+      [
+        "T D",
+        "126,720",
+        "39,369",
+        "38,016",
+        "33,066",
+        "26.0938",
+        "3.0428",
+        "3.5449"
+      ],
+      [
+        "T I",
+        "126,720",
+        "36,102",
+        "35,079",
+        "27,885",
+        "22.0052",
+        "3.5118",
+        "3.8486"
+      ],
+      [
+        "R D",
+        "42,240",
+        "13,068",
+        "12,364",
+        "10,560",
+        "25.0000",
+        "3.4921",
+        "3.2926"
+      ],
+      [
+        "R I",
+        "42,240",
+        "11,506",
+        "11,187",
+        "8,833",
+        "20.9115",
+        "3.9326",
+        "3.8555"
+      ],
+      [
+        "W D",
+        "42,240",
+        "13,079",
+        "12,397",
+        "10,593",
+        "25.0781",
+        "3.4495",
+        "3.2598"
+      ],
+      [
+        "W I",
+        "42,240",
+        "11,484",
+        "11,165",
+        "8,844",
+        "20.9375",
+        "3.9568",
+        "3.5210"
+      ],
+      [
+        "X",
+        "49,152",
+        "32,148",
+        "29,298",
+        "22,362",
+        "45.4956",
+        "1.1548",
+        "1.2409"
+      ]
+    ]
+  },
+  "T5": {
+    "header": [
+      "Brace end",
+      "D angles (°)",
+      "I angles (°)"
+    ],
+    "weights": [
+      20,
+      31,
+      49
+    ],
+    "note": "Each entry gives a fixed local angle on a 64-angle grid. None indicates an unused end in that list. Dynamic (D) and static (I) lists contain nine and fifteen readings. The 33 aligned histories admit arbitrary nonnegative weights of positive total. Each history has one range law shared by all positions. The concave factor multiplying the cubic cost may differ between histories.",
+    "body": [
+      [
+        "J4–M37",
+        "0",
+        "0"
+      ],
+      [
+        "J5–M29",
+        "5.625",
+        "5.625"
+      ],
+      [
+        "J5–M32",
+        "None",
+        "354.375"
+      ],
+      [
+        "J6–M33",
+        "None",
+        "5.625"
+      ],
+      [
+        "J6–M36",
+        "354.375",
+        "354.375"
+      ],
+      [
+        "J14–M58",
+        "180",
+        "None"
+      ],
+      [
+        "J22–M31",
+        "5.625, 348.75",
+        "286.875, 309.375, 315, 337.5"
+      ],
+      [
+        "J23–M35",
+        "348.75",
+        "286.875, 315, 326.25, 348.75"
+      ],
+      [
+        "J24–M38",
+        "11.25, 354.375",
+        "16.875, 39.375"
+      ]
+    ]
+  },
+  "T6": {
+    "header": [
+      "Set",
+      "Law",
+      "Angle\n(°)",
+      "Initial\nratio",
+      "Final\nratio",
+      "Variation",
+      "Shape",
+      "Knee",
+      "Loss\n(%)"
+    ],
+    "weights": [
+      7,
+      8,
+      12,
+      11,
+      11,
+      14,
+      11,
+      12,
+      12
+    ],
+    "note": "The ratio compares the listed J22–M31 angle to J14–M58 at 185.625°. The final field reflects the residual and matches the local dynamic root mean square in each record. Variation, shape and knee are additive changes in the natural logarithm of the ratio. The single-slope law has zero knee term by identity. Loss is the dynamic deficit at the reflected winner. T contains all aligned records. R and W use paired R07 seeds at 0° and +45°. CP and Free denote cathodic protection and free corrosion.",
+    "body": [
+      [
+        "T",
+        "Air",
+        "303.75",
+        "0.5428",
+        "1.1083",
+        "0.4900",
+        "0.2089",
+        "0.0150",
+        "45.7185"
+      ],
+      [
+        "T",
+        "CP",
+        "303.75",
+        "0.5348",
+        "1.1111",
+        "0.4900",
+        "0.2089",
+        "0.0323",
+        "46.5161"
+      ],
+      [
+        "T",
+        "Free",
+        "303.75",
+        "0.5513",
+        "1.1088",
+        "0.4900",
+        "0.2089",
+        "0",
+        "44.8729"
+      ],
+      [
+        "R",
+        "Air",
+        "298.125",
+        "0.5537",
+        "1.1600",
+        "0.4989",
+        "0.2247",
+        "0.0159",
+        "44.6278"
+      ],
+      [
+        "R",
+        "CP",
+        "298.125",
+        "0.5453",
+        "1.1642",
+        "0.4989",
+        "0.2247",
+        "0.0349",
+        "45.4744"
+      ],
+      [
+        "R",
+        "Free",
+        "298.125",
+        "0.5614",
+        "1.1574",
+        "0.4989",
+        "0.2247",
+        "0",
+        "43.8643"
+      ],
+      [
+        "W",
+        "Air",
+        "298.125",
+        "0.5525",
+        "1.1846",
+        "0.5090",
+        "0.2370",
+        "0.0166",
+        "44.7478"
+      ],
+      [
+        "W",
+        "CP",
+        "298.125",
+        "0.5438",
+        "1.1906",
+        "0.5090",
+        "0.2370",
+        "0.0376",
+        "45.6156"
+      ],
+      [
+        "W",
+        "Free",
+        "298.125",
+        "0.5601",
+        "1.1810",
+        "0.5090",
+        "0.2370",
+        "0",
+        "43.9918"
+      ]
+    ]
+  },
+  "T7": {
+    "header": [
+      "Field",
+      "Law",
+      "Initial point",
+      "First rival",
+      "Point\nfraction",
+      "Other end",
+      "End\nfraction"
+    ],
+    "weights": [
+      8,
+      8,
+      19,
+      19,
+      13,
+      19,
+      13
+    ],
+    "note": "Fractions measure redistribution from equal shares at fixed annual state totals. None means that the event is excluded throughout the domain. The end fraction is the midpoint of the computed interval. M31, M36 and M58 refer to J22, J6 and J14, respectively. D is the dynamic field. The other fields match its local root mean square per record. I uses static transfer, Fit the static projection, Rev the reflected residual and Adj the change from I to the projection. CP and Free denote cathodic protection and free corrosion.",
+    "body": [
+      [
+        "D",
+        "Air",
+        "M58 · 185.625°",
+        "M58 · 180°",
+        "0.693201",
+        "None",
+        "None"
+      ],
+      [
+        "D",
+        "CP",
+        "M58 · 185.625°",
+        "M58 · 180°",
+        "0.688761",
+        "None",
+        "None"
+      ],
+      [
+        "D",
+        "Free",
+        "M58 · 185.625°",
+        "M58 · 180°",
+        "0.612245",
+        "None",
+        "None"
+      ],
+      [
+        "I",
+        "Air",
+        "M31 · 331.875°",
+        "M31 · 337.5°",
+        "0.139612",
+        "M58 · 185.625°",
+        "0.538301"
+      ],
+      [
+        "I",
+        "CP",
+        "M31 · 331.875°",
+        "M31 · 337.5°",
+        "0.023119",
+        "M58 · 180°",
+        "0.640549"
+      ],
+      [
+        "I",
+        "Free",
+        "M31 · 331.875°",
+        "M31 · 326.25°",
+        "0.156110",
+        "M58 · 185.625°",
+        "0.451351"
+      ],
+      [
+        "Fit",
+        "Air",
+        "M58 · 185.625°",
+        "None",
+        "None",
+        "None",
+        "None"
+      ],
+      [
+        "Fit",
+        "CP",
+        "M58 · 185.625°",
+        "None",
+        "None",
+        "None",
+        "None"
+      ],
+      [
+        "Fit",
+        "Free",
+        "M58 · 185.625°",
+        "None",
+        "None",
+        "None",
+        "None"
+      ],
+      [
+        "Rev",
+        "Air",
+        "M31 · 303.75°",
+        "M31 · 298.125°",
+        "0.155886",
+        "M58 · 185.625°",
+        "0.780642"
+      ],
+      [
+        "Rev",
+        "CP",
+        "M31 · 303.75°",
+        "M31 · 298.125°",
+        "0.307194",
+        "M58 · 185.625°",
+        "0.724996"
+      ],
+      [
+        "Rev",
+        "Free",
+        "M31 · 303.75°",
+        "M31 · 298.125°",
+        "0.037219",
+        "M58 · 185.625°",
+        "0.833273"
+      ],
+      [
+        "Adj",
+        "Air",
+        "M36 · 354.375°",
+        "M31 · 315°",
+        "0.281936",
+        "M31 · 315°",
+        "0.281936"
+      ],
+      [
+        "Adj",
+        "CP",
+        "M36 · 354.375°",
+        "M31 · 315°",
+        "0.288317",
+        "M31 · 315°",
+        "0.288317"
+      ],
+      [
+        "Adj",
+        "Free",
+        "M36 · 354.375°",
+        "M31 · 315°",
+        "0.279328",
+        "M31 · 315°",
+        "0.279328"
+      ]
+    ]
+  },
+  "T8": {
+    "header": [
+      "Pick",
+      "Score",
+      "Law",
+      "Band",
+      "Selected\nmember",
+      "Pairs",
+      "Lower loss\n(%)",
+      "Upper loss\n(%)"
+    ],
+    "weights": [
+      9,
+      10,
+      11,
+      10,
+      16,
+      10,
+      17,
+      17
+    ],
+    "note": "Pick selects the location. Score evaluates it against its own peak. Both 64-angle grids use identical shares within the 11 fixed state totals. The pair count includes all feasible combinations of winners at ties. Each band merges overlapping intervals, with endpoints rounded outwards. D and I denote dynamic and static transfer. CP and Free denote cathodic protection and free corrosion.",
+    "body": [
+      [
+        "I",
+        "D",
+        "Air",
+        "1",
+        "M31",
+        "10",
+        "37.5107",
+        "51.5421"
+      ],
+      [
+        "I",
+        "D",
+        "Air",
+        "2",
+        "M36",
+        "2",
+        "68.0970",
+        "78.6773"
+      ],
+      [
+        "I",
+        "D",
+        "CP",
+        "1",
+        "M31",
+        "8",
+        "37.0202",
+        "52.8204"
+      ],
+      [
+        "I",
+        "D",
+        "CP",
+        "2",
+        "M36",
+        "3",
+        "67.1153",
+        "79.8415"
+      ],
+      [
+        "I",
+        "D",
+        "Free",
+        "1",
+        "M31",
+        "9",
+        "37.0873",
+        "50.4152"
+      ],
+      [
+        "I",
+        "D",
+        "Free",
+        "2",
+        "M36",
+        "2",
+        "68.1499",
+        "77.5893"
+      ],
+      [
+        "D",
+        "I",
+        "Air",
+        "1",
+        "M58",
+        "12",
+        "55.5157",
+        "70.6776"
+      ],
+      [
+        "D",
+        "I",
+        "CP",
+        "1",
+        "M58",
+        "11",
+        "59.5404",
+        "76.0890"
+      ],
+      [
+        "D",
+        "I",
+        "Free",
+        "1",
+        "M58",
+        "11",
+        "50.0808",
+        "64.7163"
+      ]
+    ]
+  },
+  "T9": {
+    "header": [
+      "Map",
+      "Law",
+      "Angles",
+      "Event",
+      "Lower",
+      "Upper",
+      "Unresolved"
+    ],
+    "weights": [
+      9,
+      10,
+      12,
+      10,
+      20,
+      20,
+      18
+    ],
+    "note": "Each draw resamples three times within each of 11 states. For static transfer I, the event is a strict lead of M36 over M31. Circle allows continuous angles. For dynamic recovery D, the event is a strict lead of 180° over 185.625° on M58. The lower and upper values count verified wins without and with the unresolved draws. All three probability columns use one million as the scale and round outwards independently. CP and Free denote cathodic protection and free corrosion.",
+    "body": [
+      [
+        "I",
+        "Air",
+        "8",
+        "M36",
+        "577283.4764",
+        "577283.4822",
+        "0.0058"
+      ],
+      [
+        "I",
+        "Air",
+        "64",
+        "M36",
+        "596549.9882",
+        "610433.5511",
+        "13883.5628"
+      ],
+      [
+        "I",
+        "Air",
+        "Circle",
+        "M36",
+        "624929.1512",
+        "626801.2941",
+        "1872.1428"
+      ],
+      [
+        "D",
+        "Air",
+        "64",
+        "180°",
+        "5.6726",
+        "5.6728",
+        "0.0002"
+      ],
+      [
+        "I",
+        "CP",
+        "8",
+        "M36",
+        "893133.8302",
+        "893133.8320",
+        "0.0018"
+      ],
+      [
+        "I",
+        "CP",
+        "64",
+        "M36",
+        "904292.0835",
+        "905364.1045",
+        "1072.0209"
+      ],
+      [
+        "I",
+        "CP",
+        "Circle",
+        "M36",
+        "911505.7129",
+        "912323.9788",
+        "818.2659"
+      ],
+      [
+        "D",
+        "CP",
+        "64",
+        "180°",
+        "12.2971",
+        "12.2974",
+        "0.0003"
+      ],
+      [
+        "I",
+        "Free",
+        "8",
+        "M36",
+        "362260.8729",
+        "362260.8784",
+        "0.0055"
+      ],
+      [
+        "I",
+        "Free",
+        "64",
+        "M36",
+        "386126.2051",
+        "398723.8139",
+        "12597.6088"
+      ],
+      [
+        "I",
+        "Free",
+        "Circle",
+        "M36",
+        "413836.0910",
+        "415525.2311",
+        "1689.1401"
+      ],
+      [
+        "D",
+        "Free",
+        "64",
+        "180°",
+        "73.0301",
+        "73.0315",
+        "0.0014"
+      ]
+    ]
+  },
+  "T10": {
+    "header": [
+      "Target",
+      "Set",
+      "Kept",
+      "Added",
+      "New\nsize",
+      "Original\n(%)",
+      "Extended\n(%)",
+      "Reselected\n(%)"
+    ],
+    "weights": [
+      11,
+      13,
+      9,
+      11,
+      10,
+      15,
+      16,
+      17
+    ],
+    "note": "Kept is the number of stations chosen in R07. Added gives the minimum increment and New size the minimum with free reselection. The last three columns give the least recovery within each set over the open case and thresholds through 20 mm. R08+09 pools the other aligned realizations, T includes all three and W rotates R07 waves by +45°. Extension and reselection use all six sets.",
+    "body": [
+      [
+        "99%",
+        "R07",
+        "31",
+        "1",
+        "32",
+        "99.0848",
+        "99.0848",
+        "99.0848"
+      ],
+      [
+        "99%",
+        "R08",
+        "31",
+        "1",
+        "32",
+        "88.5769",
+        "99.1855",
+        "99.1855"
+      ],
+      [
+        "99%",
+        "R09",
+        "31",
+        "1",
+        "32",
+        "93.0232",
+        "99.2497",
+        "99.2497"
+      ],
+      [
+        "99%",
+        "R08+09",
+        "31",
+        "1",
+        "32",
+        "90.8585",
+        "99.2182",
+        "99.2182"
+      ],
+      [
+        "99%",
+        "W",
+        "31",
+        "1",
+        "32",
+        "99.5680",
+        "99.6951",
+        "99.6951"
+      ],
+      [
+        "99%",
+        "T",
+        "31",
+        "1",
+        "32",
+        "93.8982",
+        "99.1713",
+        "99.1713"
+      ],
+      [
+        "95%",
+        "R07",
+        "23",
+        "1",
+        "24",
+        "95.1989",
+        "95.1989",
+        "95.1989"
+      ],
+      [
+        "95%",
+        "R08",
+        "23",
+        "1",
+        "24",
+        "88.5769",
+        "95.3118",
+        "95.3118"
+      ],
+      [
+        "95%",
+        "R09",
+        "23",
+        "1",
+        "24",
+        "93.0232",
+        "95.3662",
+        "95.3662"
+      ],
+      [
+        "95%",
+        "R08+09",
+        "23",
+        "1",
+        "24",
+        "90.8585",
+        "95.3395",
+        "95.3395"
+      ],
+      [
+        "95%",
+        "W",
+        "23",
+        "1",
+        "24",
+        "95.5595",
+        "95.5595",
+        "95.5595"
+      ],
+      [
+        "95%",
+        "T",
+        "23",
+        "1",
+        "24",
+        "93.8982",
+        "95.2904",
+        "95.2904"
+      ],
+      [
+        "90%",
+        "R07",
+        "12",
+        "1",
+        "13",
+        "91.0494",
+        "91.0494",
+        "91.0494"
+      ],
+      [
+        "90%",
+        "R08",
+        "12",
+        "1",
+        "13",
+        "88.5769",
+        "91.3130",
+        "91.3130"
+      ],
+      [
+        "90%",
+        "R09",
+        "12",
+        "1",
+        "13",
+        "91.2323",
+        "91.3346",
+        "91.3346"
+      ],
+      [
+        "90%",
+        "R08+09",
+        "12",
+        "1",
+        "13",
+        "90.8585",
+        "91.4126",
+        "91.4126"
+      ],
+      [
+        "90%",
+        "W",
+        "12",
+        "1",
+        "13",
+        "91.7981",
+        "91.7981",
+        "91.7981"
+      ],
+      [
+        "90%",
+        "T",
+        "12",
+        "1",
+        "13",
+        "91.2852",
+        "91.2852",
+        "91.2852"
+      ]
+    ]
+  },
+  "T11": {
+    "header": [
+      "Set",
+      "Target",
+      "Extra\ncuts",
+      "Tied\nsets",
+      "Recovery\n(%)",
+      "Minimum set\nradius (%)",
+      "Five cuts\nradius (%)"
+    ],
+    "weights": [
+      12,
+      11,
+      10,
+      10,
+      16,
+      22,
+      18
+    ],
+    "note": "T uses 33 aligned histories. R and W use 11 paired seeds. D and U close equilibrium at M6 and M3. E shares the imbalance equally. T joint spans all three closures. All covers 90 conditions. The tied sets are the minimum designs under exact observation. Recovery gives the best guarantee at that size. The last columns round down the largest first conflict radius at the minimum size and the radius with all five cuts. Error is relative to the centred six-cut norm per record and quantity. The guarantee holds strictly below the conflict radius.",
+    "body": [
+      [
+        "T D",
+        "99%",
+        "3",
+        "1",
+        "100.0000",
+        "5.21515",
+        "5.21515"
+      ],
+      [
+        "T D",
+        "95%",
+        "2",
+        "2",
+        "98.2332",
+        "5.21515",
+        "5.21515"
+      ],
+      [
+        "T D",
+        "90%",
+        "2",
+        "2",
+        "98.2332",
+        "5.21515",
+        "7.79462"
+      ],
+      [
+        "T U",
+        "99%",
+        "3",
+        "1",
+        "100.0000",
+        "5.21515",
+        "5.21515"
+      ],
+      [
+        "T U",
+        "95%",
+        "2",
+        "2",
+        "95.1059",
+        "5.21515",
+        "5.21515"
+      ],
+      [
+        "T U",
+        "90%",
+        "2",
+        "2",
+        "95.1059",
+        "5.21515",
+        "5.21515"
+      ],
+      [
+        "T E",
+        "99%",
+        "2",
+        "2",
+        "100.0000",
+        "5.21515",
+        "5.21515"
+      ],
+      [
+        "T E",
+        "95%",
+        "2",
+        "2",
+        "100.0000",
+        "5.21515",
+        "5.21515"
+      ],
+      [
+        "T E",
+        "90%",
+        "2",
+        "2",
+        "100.0000",
+        "5.21515",
+        "7.79462"
+      ],
+      [
+        "T joint",
+        "99%",
+        "3",
+        "1",
+        "100.0000",
+        "5.21515",
+        "5.21515"
+      ],
+      [
+        "T joint",
+        "95%",
+        "2",
+        "2",
+        "95.1059",
+        "5.21515",
+        "5.21515"
+      ],
+      [
+        "T joint",
+        "90%",
+        "2",
+        "2",
+        "95.1059",
+        "5.21515",
+        "5.21515"
+      ],
+      [
+        "R D",
+        "99%",
+        "3",
+        "1",
+        "100.0000",
+        "5.21515",
+        "5.21515"
+      ],
+      [
+        "R D",
+        "95%",
+        "2",
+        "2",
+        "95.5289",
+        "5.21515",
+        "5.21515"
+      ],
+      [
+        "R D",
+        "90%",
+        "2",
+        "2",
+        "95.5289",
+        "5.21515",
+        "7.79462"
+      ],
+      [
+        "W D",
+        "99%",
+        "3",
+        "1",
+        "100.0000",
+        "5.29944",
+        "5.29944"
+      ],
+      [
+        "W D",
+        "95%",
+        "2",
+        "2",
+        "95.0116",
+        "5.29944",
+        "5.29944"
+      ],
+      [
+        "W D",
+        "90%",
+        "2",
+        "2",
+        "95.0116",
+        "5.29944",
+        "5.29944"
+      ],
+      [
+        "All",
+        "99%",
+        "3",
+        "1",
+        "100.0000",
+        "5.21515",
+        "5.21515"
+      ],
+      [
+        "All",
+        "95%",
+        "2",
+        "2",
+        "95.0116",
+        "5.21515",
+        "5.21515"
+      ],
+      [
+        "All",
+        "90%",
+        "2",
+        "2",
+        "95.0116",
+        "5.21515",
+        "5.21515"
+      ]
+    ]
+  }
+}

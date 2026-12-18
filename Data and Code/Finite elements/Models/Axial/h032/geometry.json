@@ -1,0 +1,13 @@
+{
+  "n": 32,
+  "family": "C3D8I",
+  "layers": 4,
+  "fillet": 0.0,
+  "cap": "traction",
+  "quality": 0.6923087662644645,
+  "circumferential_step_mm": 2.8053440648852606,
+  "nodes": 14285,
+  "elements": 10944,
+  "Rchord": 109.55,
+  "Rtoe": 57.15
+}
