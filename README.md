@@ -22,7 +22,7 @@ The second command verifies the file manifest and reconstructs the annual damage
 | Combined ZIP archive | 22,218,620,178 bytes |
 | 2,730 extracted files | 37,402,613,602 bytes |
 
-The SHA-256 digest of the concatenated parts in numerical order is `b0bf16efd27b06d631056cff00db0e707efbdb44e971dc9a36df8ccd7234a4a5`.
+The SHA-256 digest of the concatenated parts in numerical order is `0b616be46bd8fcf2b1e681ccef82918bcdde5e1591479453e1623b1435ffebcf`.
 
 ## Reproduce the analyses
 

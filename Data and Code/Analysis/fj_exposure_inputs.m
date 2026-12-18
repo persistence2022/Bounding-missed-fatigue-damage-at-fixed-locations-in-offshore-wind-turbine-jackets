@@ -3,7 +3,7 @@ root=c.root;
 p=["inputs/jobs.csv" "inputs/environment.csv" "parameters.json"];
 expected=["eb73ae700d17fa234a99355c4f1230e393047c4090d3bb4bef9e6aff245fef01" ...
     "e7444095e7a91c666ddd51c53fb1e749f471c4549828241d22a73d30a1deb614" ...
-    "318a85b3dcd9660d965c0efba084251e88ccca8a5507276749e223c9cc5e684d"];
+    "ef2bea3672be2b30310b12b8ec8d2dfedd548e1520197401c9557ee8fe4295d5"];
 for k=1:numel(p)
     assert(fj_hash(fullfile(root,p(k)))==expected(k),'fj:cohort','Changed study definition at %s',p(k))
 end

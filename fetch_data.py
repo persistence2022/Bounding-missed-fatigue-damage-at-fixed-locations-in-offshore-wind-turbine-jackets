@@ -15,8 +15,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 URL = "https://github.com/persistence2022/Bounding-missed-fatigue-damage-at-fixed-locations-in-offshore-wind-turbine-jackets/releases/download/research-data/"
-ARCHIVE = "b0bf16efd27b06d631056cff00db0e707efbdb44e971dc9a36df8ccd7234a4a5"
-MANIFEST = "fd7b62aad4eca3b57dc75b21100ffb5f7e1681fa6005b35f5a8dc94bd2804b94"
+ARCHIVE = "0b616be46bd8fcf2b1e681ccef82918bcdde5e1591479453e1623b1435ffebcf"
+MANIFEST = "84e7c8966191eee9033671dc1ff99854ae49ee2d93a6eb2862e2a95c270a4175"
 BLOCK = 4 * 1024 * 1024
 
 
@@ -37,7 +37,7 @@ def records(path):
 
 def read_parts():
     listing = ROOT / "parts.csv"
-    require(digest(listing) == "171ea31973066773a57ac945d457c849ddd9ea747acbba1e8489d736e3b4d4da", "Unexpected parts.csv")
+    require(digest(listing) == "cfa14d451b6bc673f200aded3689cc271ff0d689c4ed20acb13690e224f841b8", "Unexpected parts.csv")
     entries = records(listing)
     for number, row in enumerate(entries, 1):
         require(row["name"] == f"Data_and_Code.zip.{number:03d}", "Part order")
