@@ -18,6 +18,9 @@ The program reads [the file manifest](files.csv), checks the byte counts and SHA
 | What proves the minimum number of readings? | [Attainable and excluded values](Supplement/results/readings/frontier/frontier.csv), [pairwise upper bounds](Supplement/results/readings/frontier/overlap.csv) and [fixed sites](Supplement/results/readings/frontier/sites.csv) |
 | Which settings tolerate angular error? | [Settings](Supplement/results/readings/integer/sites.csv), [retained fractions](Supplement/results/readings/integer/retained.csv) and [radius brackets](Supplement/results/readings/integer/critical.csv) |
 | How do the field and shell checks connect to the paper? | [S series index](Supplement/Evidence.csv) and [data dictionary](Supplement/Data_dictionary.md) |
+| Can the chosen end change before the continuous peak moves? | [Static peak differences](Supplement/results/factors/continuous.csv), [grid choices](Supplement/results/factors/grid.csv) and [tie values](Supplement/results/factors/tie.csv) |
+| Can rounded probabilities explain the two different choices? | [Worst margins](Supplement/results/factors/state_margins.csv), [loss intervals](Supplement/results/factors/state_loss.csv) and [joint loss pairs](Supplement/results/factors/state_vertices.csv) |
+| Does one five-point layout cover the specified local factor change? | [Interval bounds](Supplement/results/factors/retention.csv) and [convex weights](Supplement/results/factors/mixtures.csv) |
 | How are the main illustrations and tables rebuilt? | [Fig. 1](Main%20Figures/Workflow/README.md), [Fig. 2](Main%20Figures/Geometry/README.md) and [Figs. 3 to 9 and Tables 1 and 2](Main%20Figures/Results/README.md) |
 
 ## Starting inputs and dependencies
@@ -82,7 +85,7 @@ The 56 response files in `Analysis/inputs/response` are simulation outputs. They
 
 ## Calculation environment
 
-The numerical entry point is [run_research.m](run_research.m). MATLAB on 64-bit Windows requires Signal Processing Toolbox, Optimization Toolbox and Statistics and Machine Learning Toolbox for the complete analysis. Parallel Computing Toolbox is optional for a parallel shell recount. The drawing programs use Windows, Times New Roman, PowerShell (pwsh) and desktop Microsoft PowerPoint. The Python routines for supplementary calculations and drawing geometry use NumPy. Extraction of action histories also uses SciPy. Keep assertions enabled. No network service or user account is needed to read the data.
+The numerical entry point is [run_research.m](run_research.m). MATLAB on 64-bit Windows requires Signal Processing Toolbox, Optimization Toolbox and Statistics and Machine Learning Toolbox for the complete analysis. Parallel Computing Toolbox is optional for a parallel shell recount. The drawing programs use Windows, Times New Roman, PowerShell (pwsh) and desktop Microsoft PowerPoint. The Python routines for supplementary calculations and drawing geometry use NumPy. Action extraction and the independent stress calculations use SciPy. Reading the calculated MATLAB array file also requires h5py. Keep assertions enabled. No network service or user account is needed to read the data.
 
 Start MATLAB in this directory. Use a clean search path. A new process can be started with the following command in a terminal.
 
@@ -132,6 +135,27 @@ The shorter name `run_research("main")` runs all six T, R and W studies. The `sc
 * Forces and moments in the streams use N and N m. The shell maps use MN and MN m and return MPa. The first six columns after the key in each shell coefficient table refer to the interface. The following five blocks of six refer to M26, M23, M33, M36 and M3. The equilibrium calculation eliminates M6. The shell coefficients come from finite element solutions. The supplied signed influence matrices and physical histories are the starting inputs for the response calculations. Solver details are given in the [supplementary guide](Supplement/README.md).
 * [Numerical settings](Analysis/parameters.json) include a 64-angle reference grid, four initial directions, a 16 mm reference thickness and the three fatigue curves in the order air, cathodic protection and free corrosion. The grouped bootstrap uses 20,000 draws with Twister seed 20261214. The seeds for prescribed loads are in [the four-leg settings](Analysis/inputs/innwind/options.json).
 * The AV-7 observations are paired measurements in recorded units. All 475 non-overlapping blocks remain grouped by their source. See the [measurement attribution and transformations](Supplement/inputs/observation/SOURCE.md). The [operating samples](Analysis/inputs/operating/states.csv) and [excursions](Analysis/inputs/operating/excursions.csv) describe the simulation streams.
+
+## Local stress concentration at J22 on M31
+
+The following calculation reproduces Section S16, Figs. S48 and S49 and Table S12. It starts from the 33 aligned histories and the distributed design profiles. Keep the 60 section definitions, environmental inputs and load records together. The calculation uses the same three components and the same positive multiplier in both maps at J22 on M31. The other 59 ends retain their prescribed factors. It does not run a coupled simulation.
+
+From this directory choose two unused output paths in MATLAB.
+
+```matlab
+a = run_research("factor_smoke",fullfile(pwd,"..","factor_one"));
+b = run_research("factors",fullfile(pwd,"..","factor_full"));
+```
+
+The first call checks one record. The second calculates the equal-share grid and continuous comparisons and the bounds over all within-state shares. It creates twelve CSV files and a MATLAB array file named `integrals.mat`. The twelve tables are also supplied in [the results folder](Supplement/results/factors). The array file contains intermediate costs needed by the independent checks. The calculation combines the positive range scaling rule with 64 intervals for the common multiplier. Each interval uses 1,024 arcs, four upper rows per arc and three fatigue curves. In the probability calculation, the 11 tabulated state weights vary by at most 0.00005 each while retaining their sum. The calculations for Fig. S49 use equal realization shares in air. The interval bounds on the fixed layout use the tabulated probabilities and allow every within-state allocation. Use this branch separately from the general `all` calculation.
+
+From the same directory in a terminal, compare the new arrays with a separate frame calculation and a stack count of the retained histories. The Python command also checks the fixed-point comparison, environment and geometry, underlying scores and tables. The output directory must be empty or new.
+
+```text
+python -B Supplement/run_checks.py --out ../checked --factors ../factor_full
+```
+
+The [supplementary guide](Supplement/README.md) gives shorter commands for individual checks. The annual grid loss uses the score at the static choice in the dynamic field. The five-point result under local scaling uses exact locations. The placement tolerance calculations use the original stress factors.
 
 ## Direct checks and data extraction
 

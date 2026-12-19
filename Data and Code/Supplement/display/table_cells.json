@@ -1445,5 +1445,91 @@
         "5.21515"
       ]
     ]
+  },
+  "T12": {
+    "header": [
+      "Increase\n(%)",
+      "Grid gap",
+      "Lower\nbound",
+      "Upper\nbound",
+      "Grid\nchoice",
+      "Dynamic\ndamage",
+      "Loss\n(%)"
+    ],
+    "weights": [
+      13,
+      15,
+      15,
+      15,
+      12,
+      15,
+      14
+    ],
+    "note": "All three stress concentration factors on J22–M31 increase together in both maps. The 33 aligned records have equal shares within each state. Gaps are static air peaks on M31 minus those on M36, multiplied by 1,000. Bounds on the continuous gap round outwards. The last three columns give the static choice on the 64-angle grid, its dynamic annual damage and the loss relative to the dynamic grid peak of 6.9571 on M58.",
+    "body": [
+      [
+        "0.0000",
+        "−13.4476",
+        "−15.7951",
+        "−15.7215",
+        "M36",
+        "1.8045",
+        "74.0623"
+      ],
+      [
+        "0.2650",
+        "−0.0236",
+        "−2.3730",
+        "−2.2992",
+        "M36",
+        "1.8045",
+        "74.0623"
+      ],
+      [
+        "0.2660",
+        "0.0272",
+        "−2.3222",
+        "−2.2484",
+        "M31",
+        "3.8753",
+        "44.2976"
+      ],
+      [
+        "0.3000",
+        "1.7548",
+        "−0.5948",
+        "−0.5209",
+        "M31",
+        "3.8794",
+        "44.2377"
+      ],
+      [
+        "0.3100",
+        "2.2631",
+        "−0.0866",
+        "−0.0127",
+        "M31",
+        "3.8807",
+        "44.2201"
+      ],
+      [
+        "0.3125",
+        "2.3902",
+        "0.0405",
+        "0.1144",
+        "M31",
+        "3.8810",
+        "44.2157"
+      ],
+      [
+        "0.4000",
+        "6.8430",
+        "4.4924",
+        "4.5664",
+        "M31",
+        "3.8917",
+        "44.0613"
+      ]
+    ]
   }
 }

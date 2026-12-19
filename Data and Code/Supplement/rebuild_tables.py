@@ -249,6 +249,27 @@ def op(n):return f'{float(n):g}'
 def angle(n):return format(Dec(n).normalize(),'f')
 def txt(n):return f'{int(n):,}'
 def pct(n,prec=4,direct=0):return show(Dec(n)*100,prec,direct)
+def local_gap():
+    grid=load('factors/grid')
+    arc=load('factors/continuous')
+    tie=load('factors/tie')
+    assert len(tie)==1 and len(grid)==len(arc)==70
+    assert 1.00265<float(tie[0]['gain'])<1.00266
+    data=[]
+    for gain in (1.,1.00265,1.00266,1.003,1.0031,1.003125,1.004):
+        i=one(grid,gain=gain)
+        j=one(arc,gain=gain)
+        same(float(i['static_M31'])-float(i['static_M36']),i['difference'])
+        same(float(j['M31_lower'])-float(j['M36_upper']),j['gap_min'])
+        same(float(j['M31_upper'])-float(j['M36_lower']),j['gap_max'])
+        same(100*(1-float(i['dynamic_at_static'])/float(i['dynamic_peak'])),i['loss_pct'])
+        assert int(i['dynamic_point'])==2914
+        winner={1152:'M36',3321:'M31'}[int(i['static_point'])]
+        assert (winner=='M36')==(gain<1.00266)
+        assert float(j['gap_max'])<0 if gain<=1.0031 else float(j['gap_min'])>0
+        data.append([i['increase_pct'],i['difference'],j['gap_min'],j['gap_max'],winner,i['dynamic_at_static'],i['loss_pct']])
+    emit('S12','increase_pct grid_gap continuous_lower continuous_upper grid_choice dynamic_at_choice grid_loss_pct',data)
+
 def fin(i):return T/f'Table_S{i}.csv'
 def gettabs():
  d={}
@@ -303,6 +324,10 @@ def gettabs():
     return [label,pct(a['target'],0)+'%',a['extra_count'],a['optimal_count'],pct(a['best_exact']),pct(a['low'],5,-1),pct(a['all_low'],5,-1)]
  add(11,'Set|Target|Extra\ncuts|Tied\nsets|Recovery\n(%)|Minimum set\nradius (%)|Five cuts\nradius (%)',[12,11,10,10,16,22,18],f11,
  'T uses 33 aligned histories. R and W use 11 paired seeds. D and U close equilibrium at M6 and M3. E shares the imbalance equally. T joint spans all three closures. All covers 90 conditions. The tied sets are the minimum designs under exact observation. Recovery gives the best guarantee at that size. The last columns round down the largest first conflict radius at the minimum size and the radius with all five cuts. Error is relative to the centred six-cut norm per record and quantity. The guarantee holds strictly below the conflict radius.')
+ def f12(a):
+    return [show(a['increase_pct']),show(Dec(a['grid_gap'])*1000),show(Dec(a['continuous_lower'])*1000,4,-1),show(Dec(a['continuous_upper'])*1000,4,1),a['grid_choice'],show(a['dynamic_at_choice']),show(a['grid_loss_pct'])]
+ add(12,'Increase\n(%)|Grid gap|Lower\nbound|Upper\nbound|Grid\nchoice|Dynamic\ndamage|Loss\n(%)',[13,15,15,15,12,15,14],f12,
+ 'All three stress concentration factors on J22–M31 increase together in both maps. The 33 aligned records have equal shares within each state. Gaps are static air peaks on M31 minus those on M36, multiplied by 1,000. Bounds on the continuous gap round outwards. The last three columns give the static choice on the 64-angle grid, its dynamic annual damage and the loss relative to the dynamic grid peak of 6.9571 on M58.')
  return d
 
 def rows(path):
@@ -323,12 +348,12 @@ def main():
         T.mkdir(exist_ok=True,parents=True)
         if any(T.iterdir()):
             raise ValueError('Please select an empty output folder.')
-    for calc in (exposures,m26,resolution,cost,positions,contrast,thresholds,bands,empirical,repair,information):
+    for calc in (exposures,m26,resolution,cost,positions,contrast,thresholds,bands,empirical,repair,information,local_gap):
         calc()
     tabs=json.loads(json.dumps(gettabs()))
-    assert len(tabs)==len(output)==11
+    assert len(tabs)==len(output)==12
     bm=json.loads((C/'display'/'table_cells.json').read_text(encoding='utf-8'))
-    for i in range(1,12):
+    for i in range(1,13):
         name='S'+str(i)
         f=T/('Table_'+name+'.csv')
         rec=output[name]

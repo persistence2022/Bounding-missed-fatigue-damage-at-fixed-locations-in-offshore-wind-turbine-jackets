@@ -33,10 +33,13 @@ def run():
     parser=argparse.ArgumentParser(description='Check the data, table values, empirical evidence and angular designs.')
     parser.add_argument('--out',type=Path)
     parser.add_argument('--junction',type=Path)
+    parser.add_argument('--factors',type=Path,help='Output folder from the full MATLAB factors calculation')
     parser.add_argument('--part',choices=('files','tables','evidence','design','all'),default='all')
     args=parser.parse_args()
+    if not __debug__:
+        raise ValueError('Use Python with assertions enabled.')
     count=integrity()
-    if args.part=='files' and args.junction is None:
+    if args.part=='files' and args.junction is None and args.factors is None:
         return
     stage=Path(tempfile.mkdtemp(prefix='supplement_')) if args.out is None else args.out.resolve()
     stage.mkdir(parents=True,exist_ok=True)
@@ -56,10 +59,16 @@ def run():
     if args.part in ('evidence','all'):
         one('verify_evidence',stage/'evidence.json')
         one('verify_joint_tests',stage/'tubular_tests.json')
+        one('check_conditions',stage/'conditions')
+        one('local_recount',stage/'recount')
     if args.part in ('design','all'):
         one('verify_design','--out',stage/'design')
     if args.junction is not None:
         one('check_recount',args.junction.resolve(),'--report',stage/'junction.json')
+    if args.factors is not None:
+        one('check_local_bounds',args.factors.resolve())
+        one('check_arcs',args.factors.resolve())
+        one('check_precision',args.factors.resolve())
     record={'files':count,'manifest_sha256':fingerprint(root/'files.csv'),'elapsed_seconds':records}
     with (stage/'completed.json').open('x',encoding='utf8') as stream:
         json.dump(record,stream,indent=2)

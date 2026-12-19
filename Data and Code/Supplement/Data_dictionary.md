@@ -29,7 +29,7 @@ The reference turbine and jacket are identified in [S1] and [S2] of the Suppleme
 * `results/synchronous/T/cycles` contains weights, ranges and means in MPa, endpoint times in seconds and the three weighted damage increments for every counted pair. Path 1 is I and path 2 is D. The eight points start at 0° with 45° increments. The individual record and annual tables use the same point order.
 * `results/section` contains the 512-angle calculation. On the eight-angle grid P4 is 135°. The file `section_peaks.csv` compares P4 with the best sampled angle. The continuous peak is enclosed by the lower and upper values in `results/angles/T/M26.csv`. The last column of Table S2 gives the upper bound on the deficit relative to the continuous peak.
 
-The range law index in these section and shell files is 1 for air, 2 for cathodic protection and 3 for free corrosion. The cubic intercepts on the base-ten logarithmic scale are 12.48, 12.18 and 12.03. Air and cathodic protection also use the fifth-power term with intercept 16.13. Apply the smaller cost at each positive range for these two laws. The free-corrosion calculation uses only the cubic term. Completed and residual half cycles carry weights of one and one half under the open-history rule of [S7]. Count each record separately.
+The range law index in these section and shell files is 1 for air, 2 for cathodic protection and 3 for free corrosion. The cubic intercepts on the base-ten logarithmic scale are 12.48, 12.18 and 12.03. Air and cathodic protection also use the fifth-power term with intercept 16.13. Apply the smaller cost at each positive range for these two laws. The free-corrosion calculation uses only the cubic term. Completed and residual half cycles carry weights of one and one half under the open-history rule of [S9]. Count each record separately.
 
 ## Angular decisions
 
@@ -46,14 +46,60 @@ For each of the three attachment orders, take the same location throughout the y
 
 In `results/local/variants.csv`, variants 1 through 8 alternate I and D at mesh sizes of 12, 9, 6.75 and 5.0625 mm. The direct cases close equilibrium at M6. The last two use M3 or share the imbalance equally. Each `readouts` table holds one row per path and variant for a single realization. In `fixed.csv` the field suffix identifies the variant. The peak table orders constructions A, B and C as 1 through 3. Guard 1 includes the open paths and guard 2 enforces the wall criterion. Side 1 includes both sides, 2 the brace and 3 the receiving tube.
 
-The two static tubular test comparisons use [S43] and [S44]. The input tables under `inputs/reference_tests` preserve the gauge addresses, observations and computed responses. The bending comparison averages the paired branches within each specimen before comparing specimens. The fitted common gain in Eq. (S51) tests the effect of rescaling a profile. It does not transfer an experimental load to the jacket.
+The two static tubular test comparisons use [S45] and [S46]. The input tables under `inputs/reference_tests` preserve the gauge addresses, observations and computed responses. The bending comparison averages the paired branches within each specimen before comparing specimens. The fitted common gain in Eq. (S51) tests the effect of rescaling a profile. It does not transfer an experimental load to the jacket.
 
 ## Tower measurements
 
-The [AV-7 source and attribution](inputs/observation/SOURCE.md) correspond to [S45]. The pair L1_FBSG_01 and L1_FBSG_02 comes from the normal-operation archive. The file `inputs/observation/source.json` records its hashes. The file, group, candidate and block tables retain the inclusion decisions, offsets, discarded tails and times. The 475 files in `series` are little-endian single-precision triples in sample order. Each triple holds the acquisition clock in seconds and the two readings. Each block contains 120,000 paired samples at 200 Hz and excludes the right endpoint. The measured clocks are checked before analysis.
+The [AV-7 source and attribution](inputs/observation/SOURCE.md) correspond to [S47]. The pair L1_FBSG_01 and L1_FBSG_02 comes from the normal-operation archive. The file `inputs/observation/source.json` records its hashes. The file, group, candidate and block tables retain the inclusion decisions, offsets, discarded tails and times. The 475 files in `series` are little-endian single-precision triples in sample order. Each triple holds the acquisition clock in seconds and the two readings. Each block contains 120,000 paired samples at 200 Hz and excludes the right endpoint. The measured clocks are checked before analysis.
 
 `results/observation/directions.csv` gives the unscaled cubic and fifth-power sums for 32 distinct axes in each record. The 64 directions include opposite pairs. An angular step is 5.625°. The three rules average raw record sums, record sums divided by their individual maxima, and the ten separate file means. The four deletion units are record, date, file and chronological group. All records belong to one turbine. The signal scores retain their native units raised to the indicated power.
 
+## Local stress factors
+
+The folder `results/factors` connects Section S16 with the input checks in Section S1. A multiplier of one uses the three prescribed factors. A multiplier of 1.003 represents a common increase of 0.3000% at J22 on M31 for both maps. A record is a paired realization within a wind state. Multiplier values, angles, interval endpoints, interpolation corners and mixtures are repeated evaluations of the same records.
+
+| File | Units and interpretation |
+| --- | --- |
+| `state_inputs.csv` | Hub and reference wind speeds in m/s, wave heights in m and peak periods in s. Columns marked 2013 refer to modes evaluated from the published conditional distributions. Input columns are the actual solver settings. Bin masses refer to hub speeds within one metre per second of the bin centre. |
+| `weights.csv` | Probability mass within the operating range, fixed grid indices, dimensionless peak damage and percentage of dynamic damage missed using either the tabulated weights or the unrounded conditional weights. |
+| `section_screen.csv` | Brace and host diameters and wall thicknesses in m, ratios d/D, t/T and D/(2T), angle in degrees and the axial, in-plane and out-of-plane stress factors. The flag records which geometric ranges are exceeded if the host is the chord. |
+| `damage_screen.csv` | Peak among the flagged ends relative to the global peak. The percentage with equal shares uses 64 angles. Grid and arc caps are upper bounds over all shares. Residuals are dimensionless damage differences from the feasible comparison. |
+| `witness_check.csv` | Reconstructed maxima of the assignment bounds for the six comparison scenarios. The first five exclude four readings at the 99.9% target. |
+| `grid.csv` and `tie.csv` | Annual air damage with equal shares. One-based positions refer to `results/studies/T_I/locations.csv` and the matching dynamic addresses. The difference is static M31 minus M36. The two losses at the tie evaluate the dynamic field at the competing static choices. |
+| `continuous.csv` | Lower and upper scores for the continuous static peak on each of M31 and M36. The signed lower gap subtracts the upper score on M36 from the lower score on M31. The upper gap interchanges bound types. Angles in degrees locate sampled lower bounds. The last columns compare the dynamic ends. |
+| `retention.csv` | Each row represents a multiplier interval and one fatigue curve. The static guarantee divides the comparison ratio by the squared ratio of interval endpoints and subtracts the numerical allowance. The final lower bound is the smallest of the static, dynamic and unchanged-end bounds. |
+| `mixtures.csv` | Linear-program rows by multiplier interval, law, one-based arc and corner. The last four columns are convex weights on the M36 reading and the three M31 readings in order of increasing angle. These are proof weights, distinct from realization shares. |
+| `subdivision.csv` | Number and percentage width of multiplier intervals, guaranteed fraction, loss in basis points and governing law. One basis point equals 0.01 percentage point. |
+
+Table S12 scales the grid difference and both continuous bounds by 1,000. Positive values favour M31. Fig. S48 uses `display/Figure_S48/a.csv` through `f.csv`. The lower bound on coverage applies at the exact five angles. Tests of position error use the original factors.
+
+## Precision of the state probabilities
+
+The last six tables in `results/factors` use the air curve and equal shares. Changes to state probabilities sum to zero and have an absolute value no greater than 0.00005 per state. The 11 columns in increasing order of hub wind speed correspond to 4 to 24 m/s in steps of 2 m/s.
+
+| File | Content |
+| --- | --- |
+| `state_margins.csv` | Each group contains row contrasts in annual damage. Row numbers start at one. The nominal contrast and penalty slope refer to the least favourable row at the stated radius. The last column is the minimum nominal contrast divided by its own slope across all rows, before imposing nonnegative probabilities. Strict leads follow below this radius. |
+| `state_contrasts.csv` | Annual contrast with one state supplying all blocks. The columns compare the chosen grid point on M31 at a 0.2750% increase with M36, then a sampled point on M36 with the limiting M31 arc at 0.3000%. |
+| `state_radius.csv` | Minimum contrast for groups 5, 6, 4 and 7, respectively, over 41 probability radii including the two endpoints. |
+| `state_damage.csv` | Scores in the dynamic field at the original static grid choice, at the new choice after the 0.3000% increase and at the unchanged dynamic peak. Each row assigns all 52,560 blocks to one state. |
+| `state_vertices.csv` | Eleven probabilities, the two missed fractions and their paired reduction at each of 2,772 vertices. Each row uses the same probabilities in both comparisons. |
+| `state_loss.csv` | Nominal fraction and extreme fractions for the original loss, the loss after the increase and the paired reduction, in that order. Multiply fractions by 100 to obtain percentages or a reduction in percentage points. |
+
+The nine rows in `state_margins.csv` use the following comparisons. The two sampled angles on M36 are 354.375 degrees on the grid and 356.484375 degrees for the continuous test. The two on M31 are 315 and 316.40625 degrees, respectively.
+
+1. Static grid point on M36 against the arc bounds of the 58 other ends apart from M31.
+2. The same point against the other 63 angles on M36.
+3. Dynamic grid point on M58 at 185.625 degrees against every grid rival, using the fifth power of 1.004 on M31.
+4. Static grid point on M36 against the 64 M31 readings at a 0.25625% increase.
+5. Static grid point on M31 against the grid point on M36 at a 0.2750% increase on M31.
+6. Sampled static point on M36 against every M31 corner at a 0.3000% increase.
+7. Sampled static point on M31 at a 0.3200% increase against every M36 corner.
+8. Sampled static point on M36 against the same 58 ends as in group 1.
+9. Static grid point on M31 against the 63 other grid readings on that end over 69 intervals, using the scaled bounds of Eq. (S62).
+
+Fig. S49 uses `display/Figure_S49`. The data in `a.csv` to `d.csv` supply the four panels. In `weights.csv` the two loss percentages locate the markers for the tabulated probabilities (rule 1) and the unrounded bin masses (rule 2).
+
 ## Reading the displayed material
 
-`display` contains the 261 data tables behind the MATLAB figures and eleven unrounded publication tables. The three PowerPoint drawings use the coordinate files in `figures/geometry`. The mathematical expressions and data tables are editable in the main Supplementary Information document. The file `display/table_cells.json` gives the corresponding text, rows, headers and table notes. Table S5 groups the 99% designs by end. Its unrounded data retain all 52 entries across targets. The input fields for Table S9 are integer counts. Its displayed rates use directed rounding to preserve enclosure.
+`display` contains the 272 data tables behind the MATLAB figures and twelve unrounded publication tables. The three PowerPoint drawings use the coordinate files in `figures/geometry`. The mathematical expressions and data tables are editable in the main Supplementary Information document. The file `display/table_cells.json` gives the corresponding text, rows, headers and table notes. Table S5 groups the 99% designs by end. Its unrounded data retain all 52 entries across targets. The input fields for Table S9 are integer counts. Its displayed rates use directed rounding to preserve enclosure.

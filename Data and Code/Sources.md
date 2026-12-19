@@ -8,6 +8,12 @@ The [OpenFAST regression examples](https://github.com/OpenFAST/r-test/tree/dd5fe
 
 The study uses the environmental probabilities and component factors in [environment.csv](Analysis/inputs/environment.csv) and [table_A1.csv](Analysis/inputs/table_A1.csv). Each environmental row specifies one state. Each row of the component table refers to a physical brace end. The order of the entries, the local reference vectors, the section thicknesses and the stress concentration factors must remain paired. The design-curve constants follow the edition of [DNV-RP-C203](https://www.dnv.com/energy/standards-guidelines/dnv-rp-c203-fatigue-design-of-offshore-steel-structures/) cited in the article. The [parameter file](Analysis/parameters.json) specifies the numerical values used.
 
+## Operating conditions and local stresses
+
+The environmental check uses the Site 14 wind distribution in L. Li, Z. Gao and T. Moan, [Joint Environmental Data at Five European Offshore Sites for Design of Combined Wind and Wave Energy Devices](https://doi.org/10.1115/OMAE2013-10156). The ten-metre wind speed follows a Weibull distribution with shape 2.029 and scale 9.409 m/s. The wind marginal appears in Eq. (4) and the site tables. The conditional wave models use Eqs. (11) to (20) and Appendix A. The [associated journal article](https://doi.org/10.1115/1.4029842) concerns the same environmental study. The calculation uses the conference parameters. The input files determine the representative wave heights, periods and wind fields. The conditional bin masses recover the tabulated state probabilities at their reported precision.
+
+The three factors for each end are prescribed inputs to the stress comparison. The geometric check uses the diameter ratio, wall thickness ratio, chord radius divided by wall thickness and acute brace angle in Annex B of DNVGL-RP-C203, Fatigue design of offshore steel structures, April 2016. This check treats the listed host tube as the chord. The prescribed factors remain in both transfer models. The local sensitivity calculation scales only the factors at one end of M31.
+
 ## Mechanical comparisons
 
 The [INNWIND.EU interface report](https://www.innwind.eu/-/media/sites/innwind/publications/deliverables/deliverabled1-21preliminaryjacket_rev02_innwind-eu.pdf) supplies the four-leg frame dimensions. The idealization, boundary conditions and six prescribed histories belong to the study. They have no site probability.

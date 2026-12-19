@@ -22,6 +22,14 @@ switch task
         assert(string(which('run_jacket'))==fullfile(analysis,'run_jacket.m'))
         run_jacket(option)
         report.folder=fullfile(analysis,"results");
+    case {"factors","factor_smoke"}
+        addpath(analysis,'-begin')
+        assert(string(which('fj_local_factors'))==fullfile(analysis,'fj_local_factors.m'))
+        if option=="",option=string(tempname);end
+        mode="full";if task=="factor_smoke",mode="smoke";end
+        report.values=fj_local_factors(here,option,mode);
+        if task=="factors",report.values.state_precision=fj_state_precision(here,option);end
+        report.folder=option;
     case "examples"
         folder=fullfile(main,"Workflow");addpath(folder,'-begin')
         assert(string(which('check_introduction'))==fullfile(folder,'check_introduction.m'))
@@ -52,7 +60,7 @@ switch task
         run_supplement(fullfile(out,"Supplement"))
         report.folder=out;
     otherwise
-        error('Choose smoke, main, science, design, observed, reference_tests, all, analysis, examples, junction, tower or figures')
+        error('Choose smoke, main, science, design, observed, reference_tests, all, analysis, factors, factor_smoke, examples, junction, tower or figures')
 end
 end
 function reset_environment(before,state)

@@ -4,7 +4,7 @@ A fatigue assessment compares damage at fixed material points around the ends of
 
 ## Get the complete study
 
-The repository contains the programs, guides and smaller tables. The [research archive](https://github.com/persistence2022/Bounding-missed-fatigue-damage-at-fixed-locations-in-offshore-wind-turbine-jackets/releases/tag/research-data) contains the complete matching directory, including the simulation records, wind fields, finite element inputs, observations and analysis results.
+The repository contains the programs, guides and smaller tables. The [research archive](https://github.com/persistence2022/Bounding-missed-fatigue-damage-at-fixed-locations-in-offshore-wind-turbine-jackets/releases/tag/fixed-locations) contains the complete matching directory, including the simulation records, wind fields, finite element inputs, observations and analysis results.
 
 Download the repository or clone it to a short local path. Run the following commands from the repository root with Python and its standard library. The interpreter must provide `hashlib.file_digest`. Allow at least 65 GB of free space.
 
@@ -19,10 +19,14 @@ The second command verifies the file manifest and reconstructs the annual damage
 
 | Contents | Size |
 | --- | --- |
-| Combined ZIP archive | 22,218,620,178 bytes |
-| 2,730 extracted files | 37,402,613,602 bytes |
+| Combined ZIP archive | 22,212,794,025 bytes |
+| 2,769 extracted files | 37,411,748,837 bytes |
 
-The SHA-256 digest of the concatenated parts in numerical order is `0b616be46bd8fcf2b1e681ccef82918bcdde5e1591479453e1623b1435ffebcf`.
+The SHA-256 digest of the concatenated parts in numerical order is `bb2b45cddcc967fa5c0846643eafeca841a94eb56a7a1d504510e1a4ed27b2a1`.
+
+## Local stress concentration and choice of location
+
+The [factor calculations](Data%20and%20Code/Analysis/fj_local_factors.m) scale the three stress concentration factors at J22–M31 in both transfer models. They compare a grid of 64 angles per end with continuous bounds on the circumference. A [separate calculation](Data%20and%20Code/Analysis/fj_state_precision.m) varies all eleven state probabilities within their rounding intervals at fixed total probability and equal shares within each state. The [five-point bounds](Data%20and%20Code/Supplement/results/factors/retention.csv) use the tabulated probabilities, all allocations within each state and exact angular settings. The [evidence index](Data%20and%20Code/Supplement/Evidence.csv) links the figures, equations and tables to the programs and numerical results.
 
 ## Reproduce the analyses
 

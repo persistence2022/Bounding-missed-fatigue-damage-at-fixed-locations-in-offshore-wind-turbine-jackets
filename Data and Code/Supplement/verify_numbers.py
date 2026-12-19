@@ -329,8 +329,81 @@ add('peak of normalized histories, degrees','rule 2, powers 3 and 5',vec(filt(w,
 z=sortedby(r,'fixed_share')[-3:]
 assert set(vals(z,'block'))=={324,325,326} and len(set(vals(z,'chunk')))==1
 add('maximum loss and top block share %','order 5, eight angles and sum of shares for blocks 324 through 326',[num(one(l,order=5)['max'])*100,sum(vec(z,'fixed_share'))*100],[32.2846,80.5686])
-assert set(active)==set(claims)
 assert len(table)==141 and len(H)==86
+claims.extend(['ENVIRONMENT','CHORD','LOCAL','FIVE'])
+tag='ENVIRONMENT'
+env=use('factors/state_inputs')
+weights=use('factors/weights')
+assert len(env)==11 and len(weights)==2
+count('case inputs','sum of all solver cases',sum(vals(env,'cases_verified')),56)
+assert all(abs(round(num(r['p_bin_normalized']),4)-num(r['p_table']))<=2*math.ulp(num(r['p_table']))for r in env)
+add('wind probability mass %','sum of unconditional bin masses',math.fsum(vec(env,'p_unconditional'))*100,92.8777)
+add('air loss %','tabulated then normalized unrounded weights',vec(weights,'air_loss_pct'),[74.0623,74.0604])
+tag='CHORD'
+s=use('factors/section_screen')
+z=use('factors/damage_screen')
+assert len(s)==60 and len(z)==6
+bad=[r for r in s if r['outside_if_host_is_chord']!='none_of_four']
+count('outside selected ranges','all, wall ratio and chord ratio',[len(bad),len(filt(bad,outside_if_host_is_chord='tau')),len(filt(bad,outside_if_host_is_chord='gamma'))],[15,12,3])
+assert not {'J6-M36','J22-M31','J14-M58'}.intersection(r['end']for r in bad)
+add('ratios','minimum gamma and maximum tau',[min(vec(s,'gamma')),max(vec(s,'tau'))],[7.8571,1.3462])
+assert max(vec(z,'arc_max_residual'))<0 and max(vec(z,'grid_max_residual'))<0
+add('relative peak caps %','grid and arcs over both maps and three laws',[max(vec(z,'grid_share_upper_pct')),max(vec(z,'arc_share_upper_pct'))],[32.9625,33.1230])
+tag='LOCAL'
+g=use('factors/grid')
+q=use('factors/continuous')
+r=use('factors/tie')[0]
+assert vec(g,'gain')==vec(q,'gain') and len(g)==70
+assert all(num(u['dynamic_M31_upper'])<num(u['dynamic_M58_lower'])for u in q)
+add('grid tie %','increase and losses at M36 and M31',[num(r[x])for x in ('increase_pct','loss_M36_pct','loss_M31_pct')],[.2655,74.0623,44.2985])
+def at(lines,x):
+    u,=[v for v in lines if abs(num(v['gain'])-x)<1e-12]
+    return u
+z=at(g,1.003)
+a=at(q,1.003)
+add('dynamic comparison','chosen, maximum and loss % at 0.3000%',[num(z[k])for k in ('dynamic_at_static','dynamic_peak','loss_pct')],[3.8794,6.9571,44.2377])
+add('grid lead times 1000','M31 minus M36',1000*num(z['difference']),1.7548)
+add('increase from grid to continuous','M36 lower times 1000 and M31 upper times 10000',[(num(a['M36_lower'])-num(z['static_M36']))*1e3,(num(a['M31_upper'])-num(z['static_M31']))*1e4],[2.3877,1.1199],4,[1,-1])
+add('strict leads times 100000','M36 at 0.3100% then M31 at 0.3125%',[-num(at(q,1.0031)['gap_max'])*1e5,num(at(q,1.003125)['gap_min'])*1e5],[1.2732,4.0531],4,1)
+assert num(a['gap_max'])<0<num(z['difference'])
+tag='FIVE'
+series=use('factors/retention')
+m=use('factors/mixtures')
+partition=use('factors/subdivision')
+assert len(series)==192 and len(partition)==7
+many=sum(sum(num(row[k])>1e-10 for k in ('M36','M31_1','M31_2','M31_3'))>1 for row in m)
+assert sum(vals(series,'mixed'))==len(m)
+count('static comparisons','all corners, LP rows and mixtures with several positive weights',[sum(vals(series,'corners')),len(m),many],[786432,64633,55642])
+v=min(series,key=lambda row:num(row['joint_lower']))
+assert num(v['start_gain'])==1 and v['law']=='2' and num(v['joint_lower'])==num(partition[-1]['lower'])
+add('joint retained %','minimum across multiplier intervals and laws',100*num(v['joint_lower']),99.9248,4,1)
+add('loss upper bound in basis points','16, 32 and 64 intervals',[10000*(1-num(t['lower']))for t in partition[-3:]],[11.2589,8.7616,7.5126],4,-1)
+tag='PROBABILITY'
+claims.append(tag)
+a,b,c,d,e,f=[use('factors/state_'+s)for s in ('margins','loss','vertices','radius','damage','contrasts')]
+assert len(a)==9 and len(b)==3 and len(d)==41 and len(e)==len(f)==11
+assert min(vec(a,'least_margin'))>0 and max(vec(d,'radius'))==.00005
+assert vec(e,'hub_ms')==vec(f,'hub_ms')==vec(env,'Uhub_ms')
+assert all(abs(x-y)<=math.ulp(y) for x,y in zip(vec(f,'probability'),vec(env,'p_table'),strict=True))
+n=sum(vals(a,'rows'))
+count('contrast rows and probability vertices','sum of the nine row counts, number of vertices and all comparisons',[n,len(c),n*len(c)],[23930,2772,66333960])
+for j,(k,scale,display)in enumerate([('grid_M31',1e5,8.9340),('arc_M36',1e4,1.2646)]):
+    z=one(a,contrast=j+5)
+    y=sorted(vec(f,k))
+    value=math.fsum(x*r for x,r in zip(vec(f,k),vec(f,'probability'),strict=True))-.00005*(math.fsum(y[-5:])-math.fsum(y[:5]))
+    assert abs(value-num(z['least_margin']))<1e-12 and abs(num(d[-1][k])-value)<1e-12
+    add('minimum lead times '+str(int(scale)),k+' at probability radius 0.00005',value*scale,display,4,1)
+for x in c:
+    weights=[num(x['p'+str(j)])for j in range(1,12)]
+    totals=[math.fsum(y*w for y,w in zip(vec(e,k),weights,strict=True))for k in ('original','after','peak')]
+    assert abs(sum(weights)-1)<1e-12 and totals[2]>0
+    ratios=[1-totals[0]/totals[2],1-totals[1]/totals[2],(totals[1]-totals[0])/totals[2]]
+    assert max(abs(num(x[k])-v)for k,v in zip(('original','after','reduction'),ratios,strict=True))<1e-12
+for j,k in enumerate(('original','after','reduction'),1):
+    r=one(b,quantity=j)
+    assert max(abs(num(r[t])-y)for t,y in zip(('lower','upper'),rng(vec(c,k)),strict=True))<1e-12
+add('loss reduction, percentage points','paired extrema across all vertices',[x*100 for x in rng(vec(c,'reduction'))],[29.8195,29.8296],4,[1,-1])
+assert set(active)==set(claims)
 save(trace/'quantities.csv','family quantity selection computed displayed rule',table)
 save(trace/'sources.csv','family file sha256',[[i,relation(n),H[n]]for i in claims for n in sorted(active[i])])
 print(len(table),'values from',len(H),'files across',len(active),'families. Output folder',trace)

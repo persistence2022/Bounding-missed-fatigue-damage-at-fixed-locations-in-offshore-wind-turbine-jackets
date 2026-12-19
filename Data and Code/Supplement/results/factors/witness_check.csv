@@ -1,0 +1,7 @@
+﻿scenario,used_for_four_point_exclusion,model,law,n_arcs,max_exported_cap
+1,True,I,cp,15360,0.24114616153837237
+2,True,D,air,15360,0.08939544170929967
+3,True,I,free,15360,0.2734542252934986
+4,True,I,cp,15360,0.28644051781982477
+5,True,I,cp,15360,0.2545603034176227
+6,False,I,cp,15360,0.2508653418461354

@@ -16,8 +16,9 @@ guard=onCleanup(@()path(old));
 addpath(fullfile(root,"plots"))
 c=struct('root',root,'figs',out,'margin',2e-8);
 rng(20261214,'twister')
-ids=["S2","S3","S4","S5","S6","S7","S8","S9","S10","S11","S12","S13","S14","S15","S16","S17","S18","S19","S21","S22","S23","S24","S25","S26","S27","S28","S29","S31","S32","S33","S34","S35","S36","S37","S38","S39","S40","S41","S42","S43","S44","S45","S46","S47"];
-makers={@fj_figcycles,@fj_figarm,@fj_figresolution,@fj_figoperating,@fj_figproof,@fj_figproof,@fj_figspace,@fj_figspace,@fj_figmargin,@fj_figbenchmark,@fj_figacceleration,@fj_figretention,@fj_figtransition,@fj_figaugment,@fj_figopposite,@fj_figthickness,@fj_figannual,@fj_figamplitude,@fj_figeffects,@fj_figranges,@fj_figdirection,@fj_figtransfer,@fj_figstrict,@fj_figconditional,@fj_figgap,@fj_figsample,@fj_figmass,@fj_figprecision,@fj_figpacking,@fj_figsettings,@fj_figheadings,@fj_figmesh,@fj_figbranch,@fj_figpitch,@fj_figremedy,@fj_figexchange,@fj_figambiguity,@fj_figtests,@fj_figmeasured,@fj_figinfluence,@fj_figorigin,@fj_fignested,@fj_figshares,@fj_figpriority};
+ids=["S2","S3","S4","S5","S6","S7","S8","S9","S10","S11","S12","S13","S14","S15","S16","S17","S18","S19","S21","S22","S23","S24","S25","S26","S27","S28","S29","S31","S32","S33","S34","S35","S36","S37","S38","S39","S40","S41","S42","S43","S44","S45","S46","S47","S48","S49"];
+makers={@fj_figcycles,@fj_figarm,@fj_figresolution,@fj_figoperating,@fj_figproof,@fj_figproof,@fj_figspace,@fj_figspace,@fj_figmargin,@fj_figbenchmark,@fj_figacceleration,@fj_figretention,@fj_figtransition,@fj_figaugment,@fj_figopposite,@fj_figthickness,@fj_figannual,@fj_figamplitude,@fj_figeffects,@fj_figranges,@fj_figdirection,@fj_figtransfer,@fj_figstrict,@fj_figconditional,@fj_figgap,@fj_figsample,@fj_figmass,@fj_figprecision,@fj_figpacking,@fj_figsettings,@fj_figheadings,@fj_figmesh,@fj_figbranch,@fj_figpitch,@fj_figremedy,@fj_figexchange,@fj_figambiguity,@fj_figtests,@fj_figmeasured,@fj_figinfluence,@fj_figorigin,@fj_fignested,@fj_figshares,@fj_figpriority,@fj_figlocal,@fj_figrounding};
+assert(numel(makers)==numel(ids) && numel(unique(ids))==numel(ids))
 for j=1:numel(makers)
     id=ids(j);
     makers{j}(c,id)
